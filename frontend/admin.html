@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — NovaMart</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Admin Dashboard</h1>
+          <p class="section-subtitle">Manage inventory, pricing, stock levels, and customer orders</p>
+        </div>
+        <button id="open-add-product-btn" class="btn btn-primary">+ Add New Product</button>
+      </div>
+
+      <!-- KPI Stats -->
+      <div class="stats-grid" id="admin-stats">
+        <div class="stat-card"><span>Total Products</span><strong id="stat-products">0</strong></div>
+        <div class="stat-card"><span>Low Stock (&le;5)</span><strong id="stat-low-stock">0</strong></div>
+        <div class="stat-card"><span>Total Orders</span><strong id="stat-orders">0</strong></div>
+        <div class="stat-card"><span>Gross Revenue</span><strong id="stat-revenue">$0.00</strong></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="products">Products &amp; Stock</button>
+        <button class="tab-btn" data-tab="orders">Customer Orders</button>
+      </div>
+
+      <!-- Products Tab -->
+      <section id="tab-products" class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Featured</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody">
+              <tr><td colspan="6">Loading products...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Orders Tab -->
+      <section id="tab-orders" class="card" style="display: none;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody">
+              <tr><td colspan="7">Loading orders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Add/Edit Product Modal -->
+  <div id="product-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="product-modal-title">Add Product</h3>
+        <button id="close-product-modal" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <div id="product-modal-alert"></div>
+      <form id="product-form">
+        <input type="hidden" id="prod-id" />
+        <div class="form-group">
+          <label class="form-label" for="prod-name">Product Name</label>
+          <input type="text" id="prod-name" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="prod-desc">Description</label>
+          <textarea id="prod-desc" class="form-control" rows="3" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="prod-price">Sale Price ($)</label>
+            <input type="number" id="prod-price" class="form-control" step="0.01" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prod-orig-price">Original Price ($ optional)</label>
+            <input type="number" id="prod-orig-price" class="form-control" step="0.01" min="0" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="prod-category">Category</label>
+            <select id="prod-category" class="form-control" required>
+              <option value="Electronics">Electronics</option>
+              <option value="Audio">Audio</option>
+              <option value="Wearables">Wearables</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Home & Living">Home &amp; Living</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prod-stock">Stock Quantity</label>
+            <input type="number" id="prod-stock" class="form-control" min="0" step="1" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="prod-image">Image URL / Path</label>
+          <input type="text" id="prod-image" class="form-control" value="/assets/products/placeholder.svg" required />
+        </div>
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="prod-featured" />
+            Feature on Homepage
+          </label>
+        </div>
+        <button type="submit" id="prod-save-btn" class="btn btn-primary btn-block">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

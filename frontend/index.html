@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMart — Modern Online Store</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">⚡ New Season Tech &amp; Lifestyle</div>
+          <h1>Curated Essentials for Modern Living.</h1>
+          <p>
+            Discover flagship audio, precision wearables, workspace upgrades, and everyday carry — with verified stock and fast Cash on Delivery.
+          </p>
+          <div class="hero-actions">
+            <a href="/products.html" class="btn btn-primary btn-lg">Shop All Products →</a>
+            <a href="/products.html?category=Audio" class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.22);">Explore Audio</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Authentic Products</span>
+            </div>
+            <div class="hero-stat">
+              <strong>COD</strong>
+              <span>Cash on Delivery</span>
+            </div>
+            <div class="hero-stat">
+              <strong>24/7</strong>
+              <span>Order Tracking</span>
+            </div>
+          </div>
+        </div>
+        <div id="hero-showcase" class="hero-showcase"></div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Browse our handpicked collections across 6 departments</p>
+          </div>
+          <a href="/products.html" class="btn btn-outline btn-sm">View Full Catalog</a>
+        </div>
+        <div class="categories-grid">
+          <a href="/products.html?category=Electronics" class="category-card">
+            <div class="category-icon">💻</div>
+            <h3>Electronics</h3>
+            <p>Keyboards &amp; Displays</p>
+          </a>
+          <a href="/products.html?category=Audio" class="category-card">
+            <div class="category-icon">🎧</div>
+            <h3>Audio</h3>
+            <p>Headphones &amp; Speakers</p>
+          </a>
+          <a href="/products.html?category=Wearables" class="category-card">
+            <div class="category-icon">⌚</div>
+            <h3>Wearables</h3>
+            <p>Smart &amp; Fitness Watches</p>
+          </a>
+          <a href="/products.html?category=Fashion" class="category-card">
+            <div class="category-icon">🎒</div>
+            <h3>Fashion</h3>
+            <p>Packs &amp; Leather Goods</p>
+          </a>
+          <a href="/products.html?category=Home%20%26%20Living" class="category-card">
+            <div class="category-icon">☕</div>
+            <h3>Home &amp; Living</h3>
+            <p>Lighting &amp; Coffee</p>
+          </a>
+          <a href="/products.html?category=Accessories" class="category-card">
+            <div class="category-icon">🔋</div>
+            <h3>Accessories</h3>
+            <p>Power &amp; Desk Stands</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Top-rated picks with exclusive member discounts</p>
+          </div>
+          <a href="/products.html" class="btn btn-dark btn-sm">See All Deals →</a>
+        </div>
+        <div id="featured-products" class="products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

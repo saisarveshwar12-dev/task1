@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — NovaMart</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" id="catalog-heading">All Products</h1>
+          <p class="section-subtitle" id="catalog-count">Loading products...</p>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filter-panel">
+          <div class="filter-group">
+            <h4>Search</h4>
+            <input type="text" id="filter-search" class="form-control" placeholder="Search by name..." />
+          </div>
+
+          <div class="filter-group">
+            <h4>Category</h4>
+            <select id="filter-category" class="form-control">
+              <option value="All">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Audio">Audio</option>
+              <option value="Wearables">Wearables</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Home & Living">Home &amp; Living</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <h4>Price Range ($)</h4>
+            <div class="form-row">
+              <input type="number" id="filter-min-price" class="form-control" placeholder="Min" min="0" />
+              <input type="number" id="filter-max-price" class="form-control" placeholder="Max" min="0" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 500; cursor: pointer;">
+              <input type="checkbox" id="filter-instock" />
+              In Stock Only
+            </label>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button id="apply-filters-btn" class="btn btn-dark btn-block">Apply</button>
+            <button id="reset-filters-btn" class="btn btn-outline">Reset</button>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div>
+          <div class="toolbar">
+            <span id="results-summary" style="font-size: 0.9rem; color: var(--text-muted);">Showing products</span>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <label for="sort-select" style="font-size: 0.86rem; font-weight: 600; color: var(--text-muted);">Sort by:</label>
+              <select id="sort-select" class="form-control" style="width: auto; padding: 7px 12px;">
+                <option value="newest">Newest Arrivals</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating_desc">Highest Rated</option>
+                <option value="name_asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="products-container" class="products-grid" style="grid-template-columns: repeat(3, 1fr);"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>
